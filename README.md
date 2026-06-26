@@ -25,7 +25,7 @@ pip install mlx-lm
 pip install huggingface_hub
 
 # 6. (Optional) Log in to Hugging Face if you need access to gated models
-huggingface-cli login
+hf auth login
 ```
 
 ---
@@ -34,7 +34,15 @@ huggingface-cli login
 
 ### Running the Server
 
-Start an OpenAI-compatible HTTP server running a local model (e.g., `Qwen3.5-4B-MLX-8bit`):
+Start an OpenAI-compatible HTTP server running a local model (e.g., `Qwen3.5-4B-MLX-8bit`).
+
+You can easily launch the server using the provided startup script:
+
+```bash
+./start_server.sh
+```
+
+Or manually:
 
 ```bash
 # Activate your environment
@@ -45,11 +53,12 @@ mlx_lm.server --model mlx-community/Qwen3.5-4B-MLX-8bit
 ```
 
 Other parameters you can pass to `mlx_lm.server`:
-* `--host`: Host to bind (default: `127.0.0.1`)
-* `--port`: Port for the HTTP server (default: `8080`)
-* `--temp`: Sampling temperature (default: `0.0`)
-* `--max-tokens`: Max tokens to generate (default: `512`)
-* `--limit-gpus`: Limit visible Apple Silicon GPUs/Neural Engine
+
+- `--host`: Host to bind (default: `127.0.0.1`)
+- `--port`: Port for the HTTP server (default: `8080`)
+- `--temp`: Sampling temperature (default: `0.0`)
+- `--max-tokens`: Max tokens to generate (default: `512`)
+- `--limit-gpus`: Limit visible Apple Silicon GPUs/Neural Engine
 
 ### Querying the Server
 
@@ -91,13 +100,14 @@ mlx_lm.manage --delete --pattern "Qwen3.5-4B"
 ### 3. Other Commands in the Suite
 
 With the environment activated, you have access to several helper scripts:
-* **`mlx_lm.chat`**: Quickly chat with any model in your terminal.
+
+- **`mlx_lm.chat`**: Quickly chat with any model in your terminal.
   ```bash
   mlx_lm.chat --model mlx-community/Qwen3.5-4B-MLX-8bit
   ```
-* **`mlx_lm.generate`**: Generate text from a prompt.
+- **`mlx_lm.generate`**: Generate text from a prompt.
   ```bash
   mlx_lm.generate --model mlx-community/Qwen3.5-4B-MLX-8bit --prompt "Write a python function to merge lists."
   ```
-* **`mlx_lm.convert`**: Convert Hugging Face PyTorch/Safetensors weights to MLX-compatible NPZ/Safetensors.
-* **`mlx_lm.benchmark`**: Run performance benchmarks on a model.
+- **`mlx_lm.convert`**: Convert Hugging Face PyTorch/Safetensors weights to MLX-compatible NPZ/Safetensors.
+- **`mlx_lm.benchmark`**: Run performance benchmarks on a model.
